@@ -1980,6 +1980,20 @@ details > :last-child {
   font-size: var(--text-small);
 }
 
+/* Poems. WordPress's verse block is a <pre> only so the poet's line breaks hold, so it
+   reads as article text, not code: the body font, size and spacing, no code surface,
+   and long lines wrap instead of scrolling sideways. rules.js leaves it out of the
+   code-block treatment. The same goes for a <pre> marked verse, poem or poetry.
+   Sample: fixtures/wordpress-verse.toml. */
+pre:is(.wp-block-verse, .verse, .poem, .poetry) {
+  background: none;
+  border-radius: 0;
+  font: inherit;
+  overflow: visible;
+  padding: 0;
+  white-space: pre-wrap;
+}
+
 
 /* --- 3.2 Substack --------------------------------------------------------
    Substack puts two small buttons (restack and expand) on top of each image. On
