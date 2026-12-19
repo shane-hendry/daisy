@@ -1,0 +1,8 @@
+title = '"If this somehow reaches Rockstar"'
+feed_link_title = "Quote cases"
+feed_link = "https://example.org/"
+preferred_link = "https://example.org/hanging-quote"
+byline = "Test Author"
+date_medium = "Dec 19, 2026"
+body = '''<p>A title that opens with a quote on a narrow screen. The marks hang in the margin and keep close to the title's size.</p>
+<p>Second paragraph.</p>'''

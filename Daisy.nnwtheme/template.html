@@ -1368,11 +1368,13 @@ https://github.com/highlightjs/highlight.js/issues/2277`),I=o,S=_),b===void 0&&(
     //    heading gets the same size and weight, so opening and closing marks always match.
     // 3. A quote that starts a line hangs in the margin so the first letter lines up with the
     //    text below. It stays a safe distance from the screen edge: when the margin is too
-    //    narrow, all the heading's quotes shrink together until it fits.
+    //    narrow, all the heading's quotes shrink together until it fits, but never below
+    //    MIN_FIT of the heading's size. A mark at that floor hangs closer to the edge
+    //    instead. Sample: fixtures/hanging-quote.toml.
     (function () {
       var article = document.querySelector(".article");
       if (!article || article.classList.contains("no-tracking")) return;
-      var START = 48, END = 105.6, MIN_SIZE = 0.79, MIN_FIT = 0.45, SAFE = 8, MAX_WEIGHT = 900;
+      var START = 48, END = 105.6, MIN_SIZE = 0.79, MIN_FIT = 0.7, SAFE = 8, EDGE = 2, MAX_WEIGHT = 900;
       var FOREIGN = /[«»‹›„‚「」『』]/;
       var LETTER = /[\p{L}\p{N}]/u;
       var ELISION = /^(\d\d|tis\b|twas\b|n\b|em\b|cause\b|til\b|round\b)/i;
@@ -1505,7 +1507,8 @@ https://github.com/highlightjs/highlight.js/issues/2277`),I=o,S=_),b===void 0&&(
             style(s);
             continue;
           }
-          starts.forEach(function (g) { g.el.style.marginLeft = -Math.min(g.width, room) + "px"; });
+          var reach = s <= MIN_FIT ? Math.max(room, edge - EDGE) : room;
+          starts.forEach(function (g) { g.el.style.marginLeft = -Math.min(g.width, reach) + "px"; });
           var moved = groups().filter(misplaced);
           if (!moved.length) break;
           moved.forEach(function (g) {

@@ -1283,7 +1283,8 @@ caption {
   font-variation-settings: var(--title-axes);
   font-weight: var(--title-weight);
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  /* Large type needs less line spacing: 1.1 up to about 33px, closing to 1 at 50px. */
+  line-height: clamp(1em, 0.8em + 10px, 1.1em);
   margin: calc(var(--space-large) * 0.94) 0 0;
   text-box: trim-both cap alphabetic;
   text-wrap: balance;
@@ -1336,6 +1337,7 @@ h1 a {
    weight and hang into the margin (see the script's notes). The offset lifts a shrunken
    mark back to cap height. */
 .q {
+  line-height: 0;   /* a smaller mark must not stretch its line apart from the others */
   position: relative;
 }
 
