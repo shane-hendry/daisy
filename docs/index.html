@@ -308,12 +308,12 @@ a:hover { color: var(--accent); }
   .focus .updates.ios[data-theme] { padding-block: clamp(3rem, 10svh, 6rem) 0; text-align: left; }
   .focus .updates.ios[data-theme] .howto .buttons { justify-content: flex-start; }
   .focus .updates.ios > .wrap { max-width: 36rem; }
-  .focus .updates.ios .howto .thanks { margin-inline: 0; max-width: none; text-wrap: pretty; }
+  .focus .updates.ios .howto .notice { margin-inline: 0; max-width: none; text-wrap: pretty; }
 }
 .howto { margin-block: 1.75rem 2.4rem; }
 .howto .buttons { gap: 0.75rem; justify-content: flex-start; margin: 0; }
-.howto .thanks { margin: 1.5rem 0 0; }
-@media (min-width: 40.01rem) { .howto .thanks { margin-inline: auto; max-width: 30rem; text-wrap: balance; } }
+.howto .notice { margin: 0 0 1.5rem; }
+@media (min-width: 40.01rem) { .howto .notice { margin-inline: auto; max-width: 30rem; text-wrap: balance; } }
 .made-by { margin: 2.5rem 0 0; }
 .release details { margin-top: 0.9rem; }
 .release summary { cursor: pointer; font-weight: 600; list-style: none; -webkit-tap-highlight-color: transparent; }
@@ -18617,11 +18617,12 @@ window.addEventListener(&quot;message&quot;,function(e){
       <h3>Version 1.0.3</h3>
       <time datetime="2026-12-19T21:53:27Z">Dec 19, 2026</time>
       <div class="howto" id="howto">
+        <!-- From an update notice: that release's notice sentence, in the reader's language (filled in from updates.json). -->
+        <p class="notice" hidden></p>
           <p class="buttons">
             <a class="button button--serif" data-theme="daisy" href="netnewswire://theme/add?url=https%3A%2F%2Fgithub.com%2Fshane-hendry%2Fdaisy%2Freleases%2Fdownload%2Fv1.0.3%2FDaisy.nnwtheme.zip">Daisy 1.0.3</a>
             <a class="button button--sans" data-theme="daisy-sans" href="netnewswire://theme/add?url=https%3A%2F%2Fgithub.com%2Fshane-hendry%2Fdaisy%2Freleases%2Fdownload%2Fv1.0.3%2FDaisy.Sans.nnwtheme.zip">Daisy Sans 1.0.3</a>
           </p>
-        <p class="thanks" hidden>Thanks for beta testing. These update notices are experimental while in beta, and may be removed in future updates.</p>
       </div>
       <details><summary>View release notes</summary>
       <ul>
@@ -18767,7 +18768,19 @@ window.addEventListener(&quot;message&quot;,function(e){
     var label = theme === "daisy" ? "Daisy" : "Daisy Sans";
     heading.textContent = "Update to ";
     heading.appendChild(name);
-    howto.querySelector(".thanks").hidden = false;
+    // The same sentence the theme's update notice showed, above the button: in the reader's language, else English.
+    fetch("updates.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (all) {
+      var entry = all && all[theme];
+      var notes = entry && entry.note;
+      var lang = String(navigator.language || "en");
+      var base = lang.toLowerCase().split("-")[0];
+      var lkey = base === "zh" ? (/hant|tw|hk|mo/i.test(lang) ? "zh-Hant" : "zh-Hans") : base;
+      var text = notes && typeof notes === "object" ? (notes[lkey] || notes.en) : notes;
+      if (typeof text !== "string" || !text.trim()) return;
+      var notice = howto.querySelector(".notice");
+      notice.textContent = text.trim();
+      notice.hidden = false;
+    }).catch(function () {});
     var madeBy = document.querySelector(".made-by");
     madeBy.innerHTML = label + ' is made by <a href="https://shanehendry.com/">Shane Hendry</a>.';
     madeBy.hidden = false;
