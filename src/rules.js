@@ -2308,7 +2308,7 @@
       document.querySelectorAll(".articleBody pre").forEach(function (pre) {
         if (pre.closest(".code-block, .footnote-panel")) return;
         // Poems: WordPress's verse block is a <pre> only to keep the poet's line breaks.
-        // It stays article text (styled in stylesheet.css, 3.1). Sample: fixtures/wordpress-verse.toml.
+        // It stays article text (styled in stylesheet.css, 3.1). Sample: fixtures/verse-poem.toml.
         if (pre.matches(".wp-block-verse, .verse, .poem, .poetry")) return;
         // Line-number gutters that publishers put in their own table column.
         if (pre.closest("td.linenos, td.gutter, .linenodiv, .rouge-gutter, .line-numbers-rows")) return;

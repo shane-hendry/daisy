@@ -1,0 +1,16 @@
+title = "A poem in a verse block"
+feed_link_title = "Example Journal"
+feed_link = "https://example.org/"
+preferred_link = "https://example.org/verse-poem"
+byline = "Pat Writer"
+date_medium = "Dec 4, 2026"
+body = '''<p>A poem in WordPress's verse block, which is a &lt;pre&gt; that should read as text, not code:</p>
+<pre class="wp-block-verse">The kettle ticks as it cools,
+Steam on the window,
+Rain on the step.<br>And somewhere a radio plays to an empty kitchen, the one line here long enough to wrap on a phone.
+
+A second stanza
+Keeps its blank line above.</pre>
+<p>A real code block after it still gets the code treatment:</p>
+<pre><code class="language-python">def greet(name):
+    return f"Hello, {name}"</code></pre>'''

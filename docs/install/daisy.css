@@ -1984,7 +1984,7 @@ details > :last-child {
    reads as article text, not code: the body font, size and spacing, no code surface,
    and long lines wrap instead of scrolling sideways. rules.js leaves it out of the
    code-block treatment. The same goes for a <pre> marked verse, poem or poetry.
-   Sample: fixtures/wordpress-verse.toml. */
+   Sample: fixtures/verse-poem.toml. */
 pre:is(.wp-block-verse, .verse, .poem, .poetry) {
   background: none;
   border-radius: 0;
