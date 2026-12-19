@@ -1,4 +1,21 @@
 {
+  "1.0.3": {
+    "published": "2026-12-19T21:53:27Z",
+    "notes": [
+      {
+        "title": "Full-width images.",
+        "text": "Pictures and videos that run edge to edge no longer leave a thin gap on the right in NetNewsWire for iPhone and iPad."
+      },
+      {
+        "title": "Verse blocks.",
+        "text": "WordPress Verse blocks, which keep their exact line breaks, now read as article text instead of code."
+      },
+      {
+        "title": "Titles.",
+        "text": "Quote marks that hang beside a title stay closer to the title’s size on narrow screens, and large titles have slightly tighter line spacing."
+      }
+    ]
+  },
   "1.0.2": {
     "published": "2026-11-22T14:23:04Z",
     "notes": [
