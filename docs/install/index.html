@@ -5,8 +5,8 @@
   ?theme=daisy-sans picks the theme and ?v=0.5.0 the release. The release zips are
   attached to the GitHub release itself: all of them are pre-releases, so the
   "latest" download address does not apply. The page does not open the app by itself:
-  an automatic redirect closes the in-app browser on iPhone without showing the install
-  prompt, so the person taps the update link. The bullets come from release-notes.json
+  the person taps the update link, which shows NetNewsWire's install prompt (on iPhone
+  and iPad too, over the in-app browser, since NetNewsWire for iOS 7.3.1). The bullets come from release-notes.json
   (one entry per version, written by hand when a release is made). Served by GitHub
   Pages from docs/ on main.
 -->
@@ -27,9 +27,7 @@
       /* The update link is underlined (the theme's link line is not) so it reads as the thing to tap. */
       #add { text-decoration: underline; }
       /* On iPhone the update link is the one thing to tap, so it is orange. */
-      #add-ios { color: var(--accent); text-decoration: underline; }
-      /* In the steps, "close the in-app browser" and "update to Daisy 0.5" each stay whole on a line; on a very narrow screen they wrap as usual. */
-      @media (min-width: 22rem) { #body-ios li strong, #add-ios { white-space: nowrap; } }
+      .ios #add { color: var(--accent); }
       .thanks { margin-bottom: 1em; }
       /* On a Mac the page is just the update: no byline or dateline, and a narrower paragraph that does not leave a short last line. */
       .desktop .meta { display: none; }
@@ -48,11 +46,6 @@
       details > summary + * { margin-top: 0; text-box: normal; }
       details li:first-child { margin-top: 0.4em; text-box: normal; }
       summary, summary:hover { color: var(--text); font-weight: var(--weight-medium); font-variation-settings: var(--label-axes); -webkit-tap-highlight-color: transparent; }
-      /* A label above the steps: body size, set like the footnote labels (medium; wide in Sans). */
-      .lead-in { font-weight: var(--weight-medium); font-variation-settings: var(--label-axes); margin-bottom: 0; text-box: trim-start cap alphabetic; }
-      /* Labels sit above their list with the same gap as between list items. */
-      .lead-in + ol { margin-top: 0; }
-      .lead-in + ol > li:first-child { margin-top: 0.4em; text-box: normal; }
       .view-post { display: block; margin-top: var(--space-large); text-box: trim-start cap alphabetic; }
       .view-post a { text-decoration: underline; }
       /* The end of the notes gives up its margin and half-leading, so the gap to the footer equals the gap under the title block. */
@@ -73,14 +66,8 @@
         <div class="external-link"><a id="add" href="https://github.com/shane-hendry/daisy/releases"><span class="external-link-label">Update</span></a></div>
       </header>
       <div class="articleBody" id="body-web"><p class="thanks">Thanks for beta testing. These update notices are experimental while in beta, and may be removed in future updates.</p><p id="intro">This update includes:</p><ul id="notes-list"></ul></div>
-      <!-- iPhone and iPad: steps for getting out of NetNewsWire's in-app browser. -->
+      <!-- iPhone and iPad: just the thanks; the release notes move into the footer, collapsed. -->
       <div class="articleBody" id="body-ios" hidden>
-        <p class="lead-in">To update:</p>
-        <ol>
-          <li>Open this page in your browser</li>
-          <li>Return to NetNewsWire and <strong>close the in-app browser</strong></li>
-          <li>Return to your browser and <a id="add-ios" href="https://github.com/shane-hendry/daisy/releases">update to Daisy</a></li>
-        </ol>
         <p class="thanks">Thanks for beta testing. These update notices are experimental while in beta, and may be removed in future updates.</p>
       </div>
       <footer class="view-post">
@@ -102,18 +89,15 @@
       if (theme && /^\d+(\.\d+){0,2}$/.test(version || "")) {
         var zip = "https://github.com/shane-hendry/daisy/releases/download/v" + version + "/" + theme[1];
         var title = "Get the latest version of " + theme[0] + " for NetNewsWire";
-        // NetNewsWire's in-app browser closes without installing, and a page cannot tell it from
-        // Safari. So on an iPhone or iPad the page leads with the way out: open it in Safari.
+        // On an iPhone or iPad the page is laid out like the theme's article, with the notes collapsed.
         var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
         document.body.classList.add(ios ? "ios" : "desktop");
         if (ios) {
-          title = "Open in your browser to update " + theme[0];
           document.getElementById("body-web").hidden = true;
           document.getElementById("body-ios").hidden = false;
           document.getElementById("notes-toggle").hidden = false;
           document.getElementById("credit-ios").hidden = false;
           document.getElementById("credit-web").hidden = true;
-          document.querySelector(".external-link").hidden = true;
         }
         document.getElementById("title").textContent = title;
         document.title = "Get the latest " + theme[0] + " for NetNewsWire";
@@ -121,9 +105,6 @@
         document.getElementById("add").href = "netnewswire://theme/add?url=" + encodeURIComponent(zip);
         var toggle = document.getElementById("notes-toggle");
         toggle.addEventListener("toggle", function () { toggle.firstChild.textContent = toggle.open ? "Hide release notes" : "View release notes"; });
-        var addIos = document.getElementById("add-ios");
-        addIos.textContent = "update to " + (theme[0] + " " + shown(version)).replace(/ /g, "\u00a0");
-        addIos.href = document.getElementById("add").href;
         document.getElementById("byline").textContent = theme[0];
         document.querySelector(".theme-name").textContent = theme[0];
         // The release notes and publish date are optional: without an entry for this version the list stays empty.

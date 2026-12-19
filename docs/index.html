@@ -303,22 +303,17 @@ a:hover { color: var(--accent); }
   .focus .updates[data-theme] .howto .buttons { justify-content: center; }
   .focus .updates[data-theme] .release ul { margin-inline: auto; max-width: 34rem; text-align: left; }
 }
-/* On an iPad the steps are a left-aligned column, as on a phone, instead of centred like the Mac page. */
+/* On an iPad the update is a left-aligned column, as on a phone, instead of centred like the Mac page. */
 @media (min-width: 40.01rem) {
   .focus .updates.ios[data-theme] { padding-block: clamp(3rem, 10svh, 6rem) 0; text-align: left; }
+  .focus .updates.ios[data-theme] .howto .buttons { justify-content: flex-start; }
   .focus .updates.ios > .wrap { max-width: 36rem; }
   .focus .updates.ios .howto .thanks { margin-inline: 0; max-width: none; text-wrap: pretty; }
 }
 .howto { margin-block: 1.75rem 2.4rem; }
 .howto .buttons { gap: 0.75rem; justify-content: flex-start; margin: 0; }
-.howto .lead-in { margin: 0; }
-.howto ol { margin: 0; padding-inline-start: 1.5rem; }
-.howto li { margin-block: 0.5em; }
-.howto a:not(.button) { color: var(--accent); text-decoration: underline; }
 .howto .thanks { margin: 1.5rem 0 0; }
-/* In the steps, "close the in-app browser" and the update link each stay whole on a line; on a very narrow screen they wrap as usual. */
 @media (min-width: 40.01rem) { .howto .thanks { margin-inline: auto; max-width: 30rem; text-wrap: balance; } }
-@media (min-width: 22rem) { .howto li strong, .howto li a:not([hidden]) { white-space: nowrap; } }
 .made-by { margin: 2.5rem 0 0; }
 .release details { margin-top: 0.9rem; }
 .release summary { cursor: pointer; font-weight: 600; list-style: none; -webkit-tap-highlight-color: transparent; }
@@ -18622,20 +18617,10 @@ window.addEventListener(&quot;message&quot;,function(e){
       <h3>Version 1.0.3</h3>
       <time datetime="2026-12-19T21:53:27Z">Dec 19, 2026</time>
       <div class="howto" id="howto">
-        <div id="howto-mac">
           <p class="buttons">
             <a class="button button--serif" data-theme="daisy" href="netnewswire://theme/add?url=https%3A%2F%2Fgithub.com%2Fshane-hendry%2Fdaisy%2Freleases%2Fdownload%2Fv1.0.3%2FDaisy.nnwtheme.zip">Daisy 1.0.3</a>
             <a class="button button--sans" data-theme="daisy-sans" href="netnewswire://theme/add?url=https%3A%2F%2Fgithub.com%2Fshane-hendry%2Fdaisy%2Freleases%2Fdownload%2Fv1.0.3%2FDaisy.Sans.nnwtheme.zip">Daisy Sans 1.0.3</a>
           </p>
-        </div>
-        <div id="howto-ios" hidden>
-          <p class="lead-in">To update:</p>
-          <ol>
-            <li>Open this page in your browser</li>
-            <li>Return to NetNewsWire and <strong>close the in-app browser</strong></li>
-            <li>Return to your browser and <span class="to">update to </span><a data-theme="daisy" href="netnewswire://theme/add?url=https%3A%2F%2Fgithub.com%2Fshane-hendry%2Fdaisy%2Freleases%2Fdownload%2Fv1.0.3%2FDaisy.nnwtheme.zip">Daisy&nbsp;1.0.3</a><span class="or"> or </span><a data-theme="daisy-sans" href="netnewswire://theme/add?url=https%3A%2F%2Fgithub.com%2Fshane-hendry%2Fdaisy%2Freleases%2Fdownload%2Fv1.0.3%2FDaisy.Sans.nnwtheme.zip">Daisy&nbsp;Sans&nbsp;1.0.3</a></li>
-          </ol>
-        </div>
         <p class="thanks" hidden>Thanks for beta testing. These update notices are experimental while in beta, and may be removed in future updates.</p>
       </div>
       <details><summary>View release notes</summary>
@@ -18759,8 +18744,8 @@ window.addEventListener(&quot;message&quot;,function(e){
 })();
 </script>
 <script>
-// The update steps: a Mac opens the update link directly. On an iPhone or iPad, NetNewsWire's in-app browser
-// closes without installing and a page cannot tell it from Safari, so for someone arriving from a theme's update notice the steps lead with the way out of it.
+// The update button opens NetNewsWire's install prompt directly, on a Mac and on an iPhone or iPad alike: since
+// NetNewsWire for iOS 7.3.1 the prompt appears over its in-app browser, so nobody needs to leave for Safari first.
 // ?theme=daisy or ?theme=daisy-sans (from the theme's update notice) keeps only that theme's link.
 (function () {
   var howto = document.getElementById("howto");
@@ -18768,12 +18753,8 @@ window.addEventListener(&quot;message&quot;,function(e){
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var theme = new URLSearchParams(location.search).get("theme");
   if (theme === "daisy" || theme === "daisy-sans") {
-    // Only someone who came from an update notice may be in the in-app browser, so only they get the steps.
-    if (ios) {
-      document.getElementById("updates").classList.add("ios");
-      document.getElementById("howto-mac").hidden = true;
-      document.getElementById("howto-ios").hidden = false;
-    }
+    // On an iPhone or iPad the page is laid out like the theme's own article (left-aligned, with a byline and dateline).
+    if (ios) document.getElementById("updates").classList.add("ios");
     document.getElementById("updates").setAttribute("data-theme", theme);
     // The heading carries the version, so the release's own "Version" line goes, and its date moves up under the heading.
     var latest = document.querySelector("#updates .release");
@@ -18784,8 +18765,8 @@ window.addEventListener(&quot;message&quot;,function(e){
     name.className = "nw";
     name.textContent = (theme === "daisy" ? "Daisy" : "Daisy Sans") + (version ? " " + version : "");
     var label = theme === "daisy" ? "Daisy" : "Daisy Sans";
-    if (ios) heading.textContent = "Open in your browser to update " + label;
-    else { heading.textContent = "Update to "; heading.appendChild(name); }
+    heading.textContent = "Update to ";
+    heading.appendChild(name);
     howto.querySelector(".thanks").hidden = false;
     var madeBy = document.querySelector(".made-by");
     madeBy.innerHTML = label + ' is made by <a href="https://shanehendry.com/">Shane Hendry</a>.';
@@ -18829,12 +18810,8 @@ window.addEventListener(&quot;message&quot;,function(e){
     }
     howto.querySelectorAll("a[data-theme]").forEach(function (a) {
       if (a.getAttribute("data-theme") !== theme) a.hidden = true;
-      else if (a.classList.contains("button")) a.textContent = "Update theme";
-      else a.prepend("update to ");
+      else a.textContent = "Update theme";
     });
-
-    howto.querySelectorAll(".or").forEach(function (el) { el.hidden = true; });
-    howto.querySelectorAll(".to").forEach(function (el) { el.hidden = true; });
   }
 })();
 </script>
