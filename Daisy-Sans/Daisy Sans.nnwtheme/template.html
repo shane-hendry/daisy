@@ -38,6 +38,11 @@ Media (NetNewsWire 7.3 and later):
 Presentation:
   text_size_class            Article text-size class selected by the reader.
 -->
+<script>
+  // NetNewsWire for iPhone and iPad shows the page 1px to the left (see .nnw-ios in
+  // stylesheet.css). Its iOS scripts, which load before this page, define these two names.
+  if (typeof nnwGetFeedInfoLabel !== "undefined" || typeof ImageViewer !== "undefined") document.documentElement.classList.add("nnw-ios");
+</script>
 <main class="article [[text_size_class]]" data-nnw-theme="daisy" data-update-key="daisy-sans" data-version="1.0.2">
   <header class="article-header">
     <div class="meta">
@@ -2516,7 +2521,7 @@ https://github.com/highlightjs/highlight.js/issues/2277`),I=o,S=_),b===void 0&&(
         var nw = parseFloat(el.style.getPropertyValue("--nw"));
         var grow = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--media-grow")) || 1;
         var widest = Math.min(window.innerHeight * 0.7 * ar, nw > 0 ? nw * grow : Infinity);
-        el.style.setProperty("--media-wmax", widest >= window.innerWidth ? "100vw" : "100%");
+        el.style.setProperty("--media-wmax", widest >= window.innerWidth ? "var(--media-full, 100vw)" : "100%");
       }
       var fitted = [];
       window.addEventListener("resize", function () { fitted.forEach(fit); });

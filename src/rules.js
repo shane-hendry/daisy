@@ -2448,7 +2448,7 @@
         var nw = parseFloat(el.style.getPropertyValue("--nw"));
         var grow = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--media-grow")) || 1;
         var widest = Math.min(window.innerHeight * 0.7 * ar, nw > 0 ? nw * grow : Infinity);
-        el.style.setProperty("--media-wmax", widest >= window.innerWidth ? "100vw" : "100%");
+        el.style.setProperty("--media-wmax", widest >= window.innerWidth ? "var(--media-full, 100vw)" : "100%");
       }
       var fitted = [];
       window.addEventListener("resize", function () { fitted.forEach(fit); });
