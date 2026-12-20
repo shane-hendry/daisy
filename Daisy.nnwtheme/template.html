@@ -43,7 +43,7 @@ Presentation:
   // stylesheet.css). Its iOS scripts, which load before this page, define these two names.
   if (typeof nnwGetFeedInfoLabel !== "undefined" || typeof ImageViewer !== "undefined") document.documentElement.classList.add("nnw-ios");
 </script>
-<main class="article [[text_size_class]]" data-nnw-theme="daisy" data-update-key="daisy" data-version="1.0.3">
+<main class="article [[text_size_class]]" data-nnw-theme="daisy" data-update-key="daisy" data-version="1.0.4">
   <header class="article-header">
     <div class="meta">
       <div class="attribution"><span class="byline">[[byline]]</span><span class="byline-for"> for </span><a class="feed" href="[[feed_link]]">[[feed_link_title]]</a></div>
@@ -1298,6 +1298,27 @@ https://github.com/highlightjs/highlight.js/issues/2277`),I=o,S=_),b===void 0&&(
       rating.textContent = match[2];
       a.appendChild(rating);
     });
+    // Daisy Sans slants italic words in a title as inline blocks. A whole phrase in one block
+    // that wraps to two lines pulls the title up into the credit row and leaves a hole under
+    // it, so each word gets its own. Sample: fixtures/long-italic-title.toml.
+    (function () {
+      var h1 = document.querySelector(".article-header h1");
+      if (!h1) return;
+      var walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT), node, nodes = [];
+      while ((node = walker.nextNode())) if (node.parentNode.closest("h1 em, h1 i")) nodes.push(node);
+      nodes.forEach(function (n) {
+        var frag = document.createDocumentFragment();
+        n.data.split(/(\s+)/).forEach(function (part, i) {
+          if (!part) return;
+          if (i % 2) return frag.appendChild(document.createTextNode(part));
+          var word = document.createElement("span");
+          word.className = "word";
+          word.textContent = part;
+          frag.appendChild(word);
+        });
+        n.parentNode.replaceChild(frag, n);
+      });
+    })();
     // Title length picks the headline's style: short titles go narrow and big, long
     // titles narrow (see "2.2 The title"). Counted after the eyebrow has taken its tag.
     (function () {

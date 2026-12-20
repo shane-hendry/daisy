@@ -1225,6 +1225,27 @@
       rating.textContent = match[2];
       a.appendChild(rating);
     });
+    // Daisy Sans slants italic words in a title as inline blocks. A whole phrase in one block
+    // that wraps to two lines pulls the title up into the credit row and leaves a hole under
+    // it, so each word gets its own. Sample: fixtures/long-italic-title.toml.
+    (function () {
+      var h1 = document.querySelector(".article-header h1");
+      if (!h1) return;
+      var walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT), node, nodes = [];
+      while ((node = walker.nextNode())) if (node.parentNode.closest("h1 em, h1 i")) nodes.push(node);
+      nodes.forEach(function (n) {
+        var frag = document.createDocumentFragment();
+        n.data.split(/(\s+)/).forEach(function (part, i) {
+          if (!part) return;
+          if (i % 2) return frag.appendChild(document.createTextNode(part));
+          var word = document.createElement("span");
+          word.className = "word";
+          word.textContent = part;
+          frag.appendChild(word);
+        });
+        n.parentNode.replaceChild(frag, n);
+      });
+    })();
     // Title length picks the headline's style: short titles go narrow and big, long
     // titles narrow (see "2.2 The title"). Counted after the eyebrow has taken its tag.
     (function () {

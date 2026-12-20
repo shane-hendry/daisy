@@ -1,4 +1,13 @@
 {
+  "1.0.4": {
+    "published": "2026-12-20T16:47:43Z",
+    "notes": [
+      {
+        "title": "",
+        "text": "Fixed small bugs with title typography."
+      }
+    ]
+  },
   "1.0.3": {
     "published": "2026-12-19T21:53:27Z",
     "notes": [
