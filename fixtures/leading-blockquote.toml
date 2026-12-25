@@ -1,0 +1,10 @@
+title = "A quote opens the article"
+feed_link_title = "Quote cases"
+feed_link = "https://example.org/"
+preferred_link = "https://example.org/leading-blockquote"
+byline = "Test Author"
+date_medium = "Dec 24, 2026"
+body = '''<blockquote>
+<p>The first block of this article is a quote long enough to run over several lines, so the bar beside it should start at the height of the capitals and end on the last baseline.</p>
+</blockquote>
+<p>A paragraph after the quote.</p>'''

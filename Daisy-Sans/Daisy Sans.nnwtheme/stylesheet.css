@@ -680,6 +680,16 @@ blockquote.single-line:has(+ :is(h1, h2, h3, h4, h5, h6))::before {
   top: -0.35em;
 }
 
+/* A quote that opens the article is trimmed to the cap top (see 2.2), so its bar starts
+   there too. */
+.articleBody > blockquote:is(:first-child, .lead)::before {
+  top: -0.09em;
+}
+
+.articleBody > blockquote.single-line:is(:first-child, .lead)::before {
+  top: -0.35em;
+}
+
 /* An untitled post's last block is trimmed to the baseline (see .untitled below), and if
    that block is its only one, to the cap top as well. The bar follows, as it does for a
    quote beside a heading. */
